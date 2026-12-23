@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- نبدأ باللغة العربية كافتراضي -->
+<html lang="ar" dir="rtl" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الـ BMI العالمية</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; transition: background-color 0.3s; }
+        .bmi-container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 380px; text-align: start; border: 2px solid #2ecc71; position: relative; }
+        
+        /* زر تبديل اللغة */
+        .lang-btn { position: absolute; top: 15px; inset-inline-end: 15px; background: #34495e; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .lang-btn:hover { background: #2c3e50; }
+
+        h2 { color: #2c3e50; margin-bottom: 5px; margin-top: 10px; }
+        .author-name { font-size: 14px; color: #7f8c8d; margin-bottom: 20px; font-weight: bold; }
+        .input-group { margin-bottom: 15px; text-align: start; }
+        label { display: block; margin-bottom: 5px; color: #34495e; font-weight: bold; }
+        
+        .input-wrapper { display: flex; gap: 10px; }
+        input { flex: 2; padding: 10px; border: 1px solid #bdc3c7; border-radius: 6px; box-sizing: border-box; font-size: 16px; text-align: center; }
+        select { flex: 1; padding: 10px; border: 1px solid #bdc3c7; border-radius: 6px; font-size: 14px; background: #fff; cursor: pointer; color: #2c3e50; font-weight: bold; }
+        
+        button.calc-btn { width: 100%; padding: 12px; background-color: #2ecc71; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+        button.calc-btn:hover { background-color: #27ae60; }
+        
+        .result-box { margin-top: 20px; padding: 15px; background: #ecf0f1; border-radius: 6px; display: none; text-align: center; }
+        .bmi-value { font-size: 32px; font-weight: bold; color: #2c3e50; }
+        .bmi-status { font-size: 18px; margin-top: 5px; font-weight: bold; }
+        
+        .chart-container { margin-top: 20px; display: none; }
+        
+        /* هنا العبقرية الهندسية: التدرج اللوني يبدأ من نقطة القراءة */
+        /* direction: ltr ضرورية هنا لجعل التدرج دائماً من الأزرق للأحمر بغض النظر عن لغة الصفحة */
+        .gauge-bar { 
+            height: 20px; width: 100%; border-radius: 10px; position: relative; overflow: visible;
+            background: linear-gradient(to right, #3498db 0%, #3498db 25%, #2ecc71 25%, #2ecc71 50%, #f1c40f 50%, #f1c40f 75%, #e74c3c 75%, #e74c3c 100%);
+            direction: ltr; 
+        }
+        
+        /* استخدام inset-inline-start بدلاً من left أو right */
+        .pointer { width: 4px; height: 30px; background: #2c3e50; position: absolute; top: -5px; transition: inset-inline-start 0.5s ease; border-radius: 2px; }
+        .pointer::after { content: '▼'; position: absolute; top: -15px; inset-inline-start: -4px; font-size: 12px; color: #2c3e50; }
+        
+        .labels { display: flex; justify-content: space-between; font-size: 11px; color: #7f8c8d; margin-top: 8px; font-weight: bold; direction: ltr; }
+    </style>
+</head>
+<body>
+
+<div class="bmi-container">
+    <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+    
+    <h2 id="title">حاسبة كتلة الجسم</h2>
+    <div class="author-name" id="author">مقدمة لكم من: [I24712I]</div>
+
+    <div class="input-group">
+        <label for="weight" id="lblWeight">الوزن:</label>
+        <div class="input-wrapper">
+            <input type="number" id="weight" min="1" step="0.1">
+            <select id="weightUnit">
+                <option value="kg" id="optKg">كجم (kg)</option>
+                <option value="lbs" id="optLbs">رطل (lbs)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label for="height" id="lblHeight">الطول:</label>
+        <div class="input-wrapper">
+            <input type="number" id="height" min="1" step="0.1">
+            <select id="heightUnit">
+                <option value="cm" id="optCm">سم (cm)</option>
+                <option value="ft" id="optFt">قدم (ft)</option>
+            </select>
+        </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculateBMI()" id="calcBtn">احسب النتيجة</button>
+
+    <div class="result-box" id="resultBox">
+        <div class="bmi-value" id="bmiValue">0</div>
+        <div class="bmi-status" id="bmiStatus"></div>
+        
+        <div class="chart-container" id="chartContainer">
+            <div class="gauge-bar">
+                <!-- الخاصية السحرية ستتحكم هنا ديناميكياً -->
+                <div class="pointer" id="pointer" style="inset-inline-start: 0%;"></div>
+            </div>
+            <div class="labels">
+                <span id="lblUnder">نقص</span>
+                <span id="lblNormal">طبيعي</span>
+                <span id="lblOver">زيادة</span>
+                <span id="lblObese">سمنة</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 1. قاموس البيانات (Data Dictionary) لإدارة اللغات
+const translations = {
+    ar: {
+        title: "حاسبة كتلة الجسم", author: "مقدمة لكم من: [I24712I]", lblWeight: "الوزن:", lblHeight: "الطول:",
+        optKg: "كجم (kg)", optLbs: "رطل (lbs)", optCm: "سم (cm)", optFt: "قدم (ft)", calcBtn: "احسب النتيجة",
+        lblUnder: "نقص", lblNormal: "طبيعي", lblOver: "زيادة", lblObese: "سمنة",
+        alertMsg: "الرجاء إدخال أرقام صحيحة.",
+        statusUnder: "نقص في الوزن", statusNormal: "وزن طبيعي وصحي", statusOver: "زيادة في الوزن", statusObese: "سمنة مفرطة"
+    },
+    en: {
+        title: "BMI Calculator", author: "Brought to you by: [I24712I]", lblWeight: "Weight:", lblHeight: "Height:",
+        optKg: "kg", optLbs: "lbs", optCm: "cm", optFt: "ft", calcBtn: "Calculate Now",
+        lblUnder: "Under", lblNormal: "Normal", lblOver: "Over", lblObese: "Obese",
+        alertMsg: "Please enter valid numbers.",
+        statusUnder: "Underweight", statusNormal: "Normal & Healthy", statusOver: "Overweight", statusObese: "Extremely Obese"
+    }
+};
+
+let currentLang = 'ar';
+
+function toggleLanguage() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    const htmlTag = document.getElementById('htmlTag');
+    
+    // تعديل الخصائص الجذرية للصفحة
+    htmlTag.lang = currentLang;
+    htmlTag.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+
+    // حقن الترجمة في عناصر الواجهة (DOM Manipulation)
+    const t = translations[currentLang];
+    document.getElementById('title').innerText = t.title;
+    document.getElementById('author').innerText = t.author;
+    document.getElementById('lblWeight').innerText = t.lblWeight;
+    document.getElementById('lblHeight').innerText = t.lblHeight;
+    document.getElementById('optKg').innerText = t.optKg;
+    document.getElementById('optLbs').innerText = t.optLbs;
+    document.getElementById('optCm').innerText = t.optCm;
+    document.getElementById('optFt').innerText = t.optFt;
+    document.getElementById('calcBtn').innerText = t.calcBtn;
+    document.getElementById('lblUnder').innerText = t.lblUnder;
+    document.getElementById('lblNormal').innerText = t.lblNormal;
+    document.getElementById('lblOver').innerText = t.lblOver;
+    document.getElementById('lblObese').innerText = t.lblObese;
+
+    // إعادة الحساب إذا كانت هناك نتيجة ظاهرة لتحديث لغة حالة الوزن
+    if (document.getElementById('resultBox').style.display === "block") {
+        calculateBMI();
+    }
+}
+
+function calculateBMI() {
+    let weight = parseFloat(document.getElementById('weight').value);
+    let height = parseFloat(document.getElementById('height').value);
+    const weightUnit = document.getElementById('weightUnit').value;
+    const heightUnit = document.getElementById('heightUnit').value;
+    const t = translations[currentLang];
+    
+    if (!weight || !height || weight <= 0 || height <= 0) {
+        alert(t.alertMsg);
+        return;
+    }
+
+    if (weightUnit === 'lbs') weight = weight * 0.453592;
+    let heightM = (heightUnit === 'ft') ? height * 0.3048 : height / 100;
+
+    const bmi = (weight / (heightM * heightM)).toFixed(1);
+    document.getElementById('bmiValue').innerText = bmi;
+    
+    let statusText = "";
+    let color = "";
+    let pointerPosition = 0; 
+
+    if (bmi < 18.5) {
+        statusText = t.statusUnder; color = "#3498db";
+        pointerPosition = Math.max(0, ((bmi - 10) / 8.5) * 25); 
+    } else if (bmi >= 18.5 && bmi < 25) {
+        statusText = t.statusNormal; color = "#2ecc71";
+        pointerPosition = 25 + ((bmi - 18.5) / 6.5) * 25; 
+    } else if (bmi >= 25 && bmi < 30) {
+        statusText = t.statusOver; color = "#f1c40f";
+        pointerPosition = 50 + ((bmi - 25) / 5) * 25; 
+    } else {
+        statusText = t.statusObese; color = "#e74c3c";
+        pointerPosition = 75 + Math.min(((bmi - 30) / 10), 1) * 25; 
+    }
+
+    pointerPosition = Math.max(0, Math.min(pointerPosition, 100));
+
+    document.getElementById('resultBox').style.display = "block";
+    document.getElementById('chartContainer').style.display = "block";
+    
+    const statusElement = document.getElementById('bmiStatus');
+    statusElement.innerText = statusText;
+    statusElement.style.color = color;
+    
+    // بفضل الخصائص المنطقية، الكود هنا يعمل للغتين دون أي شروط (if/else) إضافية!
+    document.getElementById('pointer').style.insetInlineStart = pointerPosition + "%";
+}
+</script>
+
+</body>
+</html>

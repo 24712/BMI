@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حساب مؤشر كتلة الجسم</title>
+</head>
+<body>
+
+    <h2>حاسبة مؤشر كتلة الجسم (BMI)</h2>
+
+    <!-- مدخلات المستخدم -->
+    <label>الوزن (كيلوجرام): </label>
+    <input type="number" id="weight" value="75"><br><br>
+
+    <label>الطول (سنتيمتر): </label>
+    <input type="number" id="height" value="175"><br><br>
+
+    <!-- زر التشغيل -->
+    <button onclick="calculateBMI()">احسب النتيجة</button>
+
+    <!-- مكان عرض النتيجة -->
+    <h3 id="result"></h3>
+
+    <!-- كود الجافا سكريبت والمعادلة -->
+    <script>
+        function calculateBMI() {
+            // 1. جلب القيم من صفحة HTML
+            let weight = parseFloat(document.getElementById('weight').value);
+            let heightCm = parseFloat(document.getElementById('height').value);
+
+            // 2. تحويل الطول من سنتيمتر إلى متر
+            let heightM = heightCm / 100;
+
+            // 3. تطبيق المعادلة الرياضية (الوزن تقسيم مربع الطول)
+            let bmi = weight / (heightM * heightM);
+
+            // 4. تقريب الناتج لرقمان بعد العلامة العشرية
+            bmi = bmi.toFixed(2);
+
+            // 5. عرض النتيجة داخل صفحة HTML
+            document.getElementById('result').innerText = "مؤشر كتلة جسمك هو: " + bmi;
+        }
+    </script>
+
+</body>
+</html>
