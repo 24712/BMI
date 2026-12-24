@@ -64,7 +64,17 @@
   .tool-dl-more{flex:1 1 100%;align-self:stretch}
   .tool-dl-more summary{padding:2px}
 }
+html.embed body{padding:0;margin:0}
 </style>
+<script>
+  if (/[?&]embed=1(&|$)/.test(location.search)) {
+    document.documentElement.classList.add('embed');
+    addEventListener('DOMContentLoaded', function () {
+      var bar = document.querySelector('.tool-bar');
+      if (bar) { bar.style.display = 'none'; }
+    });
+  }
+</script>
 </head>
 <body>
 <div class="tool-shell">
