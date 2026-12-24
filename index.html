@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حاسبة الـ BMI العالمية</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; transition: background-color 0.3s; }
-        .bmi-container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 380px; text-align: start; border: 2px solid #2ecc71; position: relative; }
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; display: flex; flex-direction: column; min-height: 100vh; margin: 0; transition: background-color 0.3s; }
+        .bmi-container { margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 380px; text-align: start; border: 2px solid #2ecc71; position: relative; }
         
         /* زر تبديل اللغة */
         .lang-btn { position: absolute; top: 15px; inset-inline-end: 15px; background: #34495e; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
@@ -45,8 +45,10 @@
         
         .labels { display: flex; justify-content: space-between; font-size: 11px; color: #7f8c8d; margin-top: 8px; font-weight: bold; direction: ltr; }
     </style>
+<script src="aft-bar.js"></script>
 </head>
 <body>
+<div id="aft-bar-slot"></div>
 
 <div class="bmi-container">
     <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">English</button>
@@ -199,5 +201,6 @@ function calculateBMI() {
 }
 </script>
 
+<script>document.addEventListener("aft:languagechange",function(e){var l=e.detail&&e.detail.language;if(!l||l===currentLang)return;if(l==="en"&&currentLang!=="en")toggleLanguage();else if(l!=="en"&&currentLang!=="ar")toggleLanguage();});</script>
 </body>
 </html>
