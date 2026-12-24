@@ -16,6 +16,9 @@
   var NEXT = { system: 'light', light: 'dark', dark: 'system' };
   var TITLE = { system: 'themeToAuto', light: 'themeToDark', dark: 'themeToLight' };
   var root = document.documentElement;
+
+  /* inside another page's frame the host already shows the bar */
+  if (/[?&]embed=1(&|$)/.test(location.search)) return;
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
 
   /* ---------- appearance ---------- */
