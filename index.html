@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="محوّل MHT إلى HTML: أداة من AFT تحوّل ملفات أرشيف الويب ‎.mht‎ و‎.mhtml‎ إلى صفحات HTML داخل المتصفح.">
+<meta name="description" content="حاسبة مؤشر كتلة الجسم: احسب BMI من الوزن والطول، بلغتين ووحدات قياس مختلفة.">
 <title>حاسبة مؤشر كتلة الجسم — AFT</title>
 <link rel="icon" href="https://24712.github.io/AFT/Logo/AFT.svg" type="image/svg+xml"><link rel="icon" href="/AFT/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/AFT/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="/AFT/favicon-192x192.png"><link rel="apple-touch-icon" sizes="180x180" href="/AFT/apple-touch-icon.png">
 <link rel="preload" href="https://24712.github.io/AFT/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,6 +72,8 @@ html.embed body{padding:0;margin:0}
     addEventListener('DOMContentLoaded', function () {
       var bar = document.querySelector('.tool-bar');
       if (bar) { bar.style.display = 'none'; }
+      var dl = document.querySelector('.tool-downloads');
+      if (dl) { dl.style.display = 'none'; }
     });
   }
 </script>
@@ -82,18 +84,20 @@ html.embed body{padding:0;margin:0}
 <a class="tool-brand" href="https://24712.github.io/AFT/"><img src="https://24712.github.io/AFT/Logo/AFT.png" alt="AFT" width="34" height="34"><span><strong>AFT</strong><small>ADVANCED FUTURE TECHNOLOGY</small></span></a>
 <nav class="tool-bar-links">
 <a href="https://24712.github.io/AFT/#projects" data-i18n="back">← رجوع إلى المشاريع</a>
-<a href="https://github.com/24712/BMI" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:none;color:#fff"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><span data-i18n="star">لو عايز تدعمنا حط نجمة على GitHub ↗</span></a>
+<a href="https://github.com/24712/BMI" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:none"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><span data-i18n="star">لو عايز تدعمنا حط نجمة على GitHub ↗</span></a>
 </nav>
 <div class="header-actions tool-bar-actions">
 <span class="lang-field"><svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z"/></svg><select id="languageSelect" class="language-select" aria-label="Website language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">简体中文</option><option value="ja">日本語</option></select></span>
 <button id="themeToggle" class="icon-button theme-cycle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر"><svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4" width="18.8" height="13" rx="2"/><path d="M8.6 21h6.8"/><path d="M12 17v4"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg></button>
 </div>
 </header>
+<div class="tool-downloads" id="toolDownloads"></div>
 <iframe class="tool-frame" id="toolFrame" title="حاسبة مؤشر كتلة الجسم — AFT" src="4_BMI_Graph.HTML"></iframe>
 </div>
 <script>(function(){var f=document.getElementById("toolFrame"),sel=document.getElementById("languageSelect");
 function push(){try{var d=f.contentDocument,w=f.contentWindow;if(!d||!w)return;d.documentElement.lang=document.documentElement.lang;d.documentElement.dir=document.documentElement.dir;w.dispatchEvent(new w.CustomEvent("aft:languagechange",{detail:{language:document.documentElement.lang}}));}catch(e){}}
 if(sel){sel.value=document.documentElement.lang;sel.addEventListener("change",function(){document.documentElement.lang=sel.value;document.documentElement.dir=sel.value==="ar"?"rtl":"ltr";try{localStorage.setItem("aft-language",sel.value)}catch(e){}push();});}
 f.addEventListener("load",push);})();</script>
+<script src="assets/frame.js"></script>
 </body>
 </html>
