@@ -11,7 +11,11 @@
     root.dataset.theme = t; root.dataset.themePref = pref; root.style.colorScheme = t;
   }
   applyT(readT());
-  btn && btn.addEventListener("click", () => { const n = NEXT[readT()] || "system"; saveT(n); applyT(n); });
+  document.addEventListener("click", e => {
+    const t = e.target && e.target.closest ? e.target.closest("#themeToggle") : null;
+    if (!t) return;
+    const n = NEXT[readT()] || "system"; saveT(n); applyT(n);
+  }, true);
   media.addEventListener && media.addEventListener("change", () => { if (readT() === "system") applyT("system"); });
 
   const S = ["ar","en","fr","es","it","ru","zh","ja"];
@@ -40,7 +44,10 @@
     if (sel && sel.value !== lang) sel.value = lang;
     try { localStorage.setItem("aft-language", lang); } catch {}
   }
-  sel && sel.addEventListener("change", () => applyL(sel.value));
+  document.addEventListener("change", e => {
+    const t = e.target && e.target.closest ? e.target.closest("#languageSelect") : null;
+    if (t) applyL(t.value);
+  }, true);
   let saved = null; try { saved = localStorage.getItem("aft-language"); } catch {}
   if (!S.includes(saved)) {
     const nav = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "ar"];
